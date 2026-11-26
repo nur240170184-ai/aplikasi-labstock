@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Core Brand Colors (Navy Blue Theme) -->
+    <color name="navy_primary">#0F172A</color>
+    <color name="navy_primary_dark">#020617</color>
+    <color name="navy_surface">#1E293B</color>
+    <color name="accent_blue">#2563EB</color>
+    <color name="accent_blue_hover">#1D4ED8</color>
+    <color name="accent_light_blue">#38BDF8</color>
+    <color name="accent_cyan">#06B6D4</color>
+
+    <!-- Backgrounds & Surfaces -->
+    <color name="bg_light">#F1F5F9</color>
+    <color name="card_bg">#FFFFFF</color>
+    <color name="divider_color">#E2E8F0</color>
+    <color name="input_bg">#F8FAFC</color>
+    <color name="input_stroke">#CBD5E1</color>
+
+    <!-- Typography Colors -->
+    <color name="text_primary">#0F172A</color>
+    <color name="text_secondary">#64748B</color>
+    <color name="text_muted">#94A3B8</color>
+    <color name="white">#FFFFFF</color>
+    <color name="black">#000000</color>
+
+    <!-- Status Badges & Alerts -->
+    <color name="status_good_bg">#DCFCE7</color>
+    <color name="status_good_text">#15803D</color>
+    <color name="status_warning_bg">#FEF9C3</color>
+    <color name="status_warning_text">#A16207</color>
+    <color name="status_danger_bg">#FEE2E2</color>
+    <color name="status_danger_text">#B91C1C</color>
+
+    <!-- Transaction Types -->
+    <color name="trans_in_bg">#E0F2FE</color>
+    <color name="trans_in_text">#0369A1</color>
+    <color name="trans_out_bg">#FFEDD5</color>
+    <color name="trans_out_text">#C2410C</color>
+</resources>

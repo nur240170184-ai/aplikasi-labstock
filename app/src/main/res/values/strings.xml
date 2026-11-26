@@ -1,0 +1,87 @@
+<resources>
+    <string name="app_name">LabStock</string>
+    <string name="app_subtitle">Sistem Manajemen Inventaris Laboratorium</string>
+
+    <!-- Navigation -->
+    <string name="nav_dashboard">Dashboard</string>
+    <string name="nav_inventory">Inventaris</string>
+    <string name="nav_transactions">Riwayat Stok</string>
+    <string name="nav_profile">Profil</string>
+
+    <!-- Auth -->
+    <string name="login_title">Selamat Datang Kembali</string>
+    <string name="login_subtitle">Masuk ke sistem LabStock</string>
+    <string name="register_title">Buat Akun Baru</string>
+    <string name="register_subtitle">Daftarkan akun pengelola laboratorium</string>
+    <string name="email_hint">Alamat Email</string>
+    <string name="password_hint">Kata Sandi</string>
+    <string name="name_hint">Nama Lengkap</string>
+    <string name="btn_login">MASUK</string>
+    <string name="btn_register">DAFTAR AKUN</string>
+    <string name="don_t_have_account">Belum punya akun? Daftar sekarang</string>
+    <string name="already_have_account">Sudah punya akun? Masuk disini</string>
+
+    <!-- Dashboard -->
+    <string name="dashboard_welcome">Halo, %1$s</string>
+    <string name="dashboard_title">Ringkasan Inventaris</string>
+    <string name="stat_total_items">Total Barang</string>
+    <string name="stat_categories">Kategori</string>
+    <string name="stat_good_condition">Kondisi Baik</string>
+    <string name="stat_low_stock">Stok Menipis</string>
+    <string name="quick_actions">Aksi Cepat</string>
+    <string name="btn_add_item">+ Tambah Barang</string>
+    <string name="btn_stock_in">+ Barang Masuk</string>
+    <string name="btn_stock_out">- Barang Keluar</string>
+    <string name="recent_items">Barang Terbaru</string>
+
+    <!-- Inventory -->
+    <string name="search_hint">Cari nama atau ID barang...</string>
+    <string name="all_categories">Semua Kategori</string>
+    <string name="all_conditions">Semua Kondisi</string>
+    <string name="empty_inventory">Belum ada data barang di laboratorium.</string>
+    <string name="no_search_results">Data barang tidak ditemukan.</string>
+
+    <!-- Form & Fields -->
+    <string name="item_id">ID Barang</string>
+    <string name="item_name">Nama Barang</string>
+    <string name="item_category">Kategori</string>
+    <string name="item_stock">Jumlah Stok</string>
+    <string name="item_condition">Kondisi Barang</string>
+    <string name="item_location">Lokasi Penyimpanan</string>
+    <string name="item_date">Tanggal Masuk</string>
+    <string name="item_notes">Keterangan / Catatan</string>
+    <string name="item_photo">Foto Barang</string>
+
+    <!-- Conditions -->
+    <string name="condition_good">Baik</string>
+    <string name="condition_minor_damage">Rusak Ringan</string>
+    <string name="condition_heavy_damage">Rusak Berat</string>
+
+    <!-- Transactions -->
+    <string name="stock_in_title">Barang Masuk</string>
+    <string name="stock_out_title">Barang Keluar</string>
+    <string name="transaction_history_title">Riwayat Transaksi Stok</string>
+    <string name="trans_type_in">BARANG MASUK</string>
+    <string name="trans_type_out">BARANG KELUAR</string>
+    <string name="quantity">Jumlah</string>
+
+    <!-- Detail & Actions -->
+    <string name="item_detail_title">Detail Barang</string>
+    <string name="btn_edit">Edit Barang</string>
+    <string name="btn_delete">Hapus Barang</string>
+    <string name="delete_confirm_title">Konfirmasi Hapus</string>
+    <string name="delete_confirm_msg">Apakah Anda yakin ingin menghapus barang \"%1$s\"?</string>
+    <string name="btn_cancel">Batal</string>
+    <string name="btn_confirm">Hapus</string>
+    <string name="btn_save">Simpan Data</string>
+    <string name="btn_logout">Keluar (Logout)</string>
+
+    <!-- Messages & Errors -->
+    <string name="err_empty_email">Email tidak boleh kosong</string>
+    <string name="err_invalid_email">Format email tidak valid</string>
+    <string name="err_empty_password">Kata sandi tidak boleh kosong</string>
+    <string name="err_short_password">Kata sandi minimal 6 karakter</string>
+    <string name="err_empty_name">Nama lengkap tidak boleh kosong</string>
+    <string name="err_negative_stock">Stok tidak boleh negatif</string>
+    <string name="err_insufficient_stock">Stok barang tidak mencukupi!</string>
+</resources>
