@@ -6,17 +6,43 @@ import com.example.projectuas.data.local.LocalDatabaseHelper
 import com.example.projectuas.data.model.Barang
 import com.example.projectuas.data.model.StockTransaction
 import com.example.projectuas.data.model.User
+import com.google.firebase.FirebaseApp
+import com.google.firebase.FirebaseNetworkException
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FirebaseFirestore
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.TimeoutCancellationException
 import kotlinx.coroutines.tasks.await
+import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeout
 import java.util.UUID
 
 class LabRepository(context: Context) {
 
-    private val dbHelper = LocalDatabaseHelper(context)
-    private val prefs: SharedPreferences = context.getSharedPreferences("labstock_prefs", Context.MODE_PRIVATE)
+    private val dbHelper = LocalDatabaseHelper(context.applicationContext)
+    private val prefs: SharedPreferences =
+        context.applicationContext.getSharedPreferences("labstock_prefs", Context.MODE_PRIVATE)
+
+    companion object {
+        private const val DUMMY_API_KEY_PREFIX = "AIzaSyDummyKey"
+        private const val FIREBASE_TIMEOUT_MS = 4000L
+    }
+
+    /**
+     * Checks whether a real Firebase configuration (google-services.json) is present.
+     * Prevents multi-second gRPC connection timeouts when running with the local placeholder config.
+     */
+    private fun isFirebaseConfigured(): Boolean {
+        return try {
+            val apiKey = FirebaseApp.getInstance().options.apiKey
+            apiKey.isNotBlank() && !apiKey.startsWith(DUMMY_API_KEY_PREFIX)
+        } catch (_: Exception) {
+            false
+        }
+    }
 
     private fun getFirebaseAuth(): FirebaseAuth? {
+        if (!isFirebaseConfigured()) return null
         return try {
             FirebaseAuth.getInstance()
         } catch (_: Exception) {
@@ -25,6 +51,7 @@ class LabRepository(context: Context) {
     }
 
     private fun getFirestore(): FirebaseFirestore? {
+        if (!isFirebaseConfigured()) return null
         return try {
             FirebaseFirestore.getInstance()
         } catch (_: Exception) {
@@ -57,81 +84,105 @@ class LabRepository(context: Context) {
     }
 
     // Auth Operations
-    suspend fun registerUser(name: String, email: String, pass: String): Result<User> {
-        val auth = getFirebaseAuth()
-        val firestore = getFirestore()
+    suspend fun registerUser(name: String, email: String, pass: String): Result<User> =
+        withContext(Dispatchers.IO) {
+            val auth = getFirebaseAuth()
+            val firestore = getFirestore()
 
-        return if (auth != null && firestore != null) {
-            try {
-                val authResult = auth.createUserWithEmailAndPassword(email, pass).await()
-                val uid = authResult.user?.uid ?: UUID.randomUUID().toString()
-                val newUser = User(uid = uid, name = name, email = email)
+            if (auth != null && firestore != null) {
+                try {
+                    val authResult = withTimeout(FIREBASE_TIMEOUT_MS) {
+                        auth.createUserWithEmailAndPassword(email, pass).await()
+                    }
+                    val uid = authResult.user?.uid ?: UUID.randomUUID().toString()
+                    val newUser = User(uid = uid, name = name, email = email)
 
-                firestore.collection("users").document(uid).set(newUser).await()
-                dbHelper.insertUser(newUser, pass)
-                saveSession(newUser)
-                Result.success(newUser)
-            } catch (_: Exception) {
-                // Fallback local registration if firebase network fails
-                val localUser = User(uid = UUID.randomUUID().toString(), name = name, email = email)
-                dbHelper.insertUser(localUser, pass)
-                saveSession(localUser)
-                Result.success(localUser)
+                    try {
+                        withTimeout(FIREBASE_TIMEOUT_MS) {
+                            firestore.collection("users").document(uid).set(newUser).await()
+                        }
+                    } catch (_: Exception) {
+                    }
+                    dbHelper.insertUser(newUser, pass)
+                    saveSession(newUser)
+                    Result.success(newUser)
+                } catch (e: Exception) {
+                    if (e is FirebaseNetworkException || e is TimeoutCancellationException) {
+                        registerLocally(name, email, pass)
+                    } else {
+                        Result.failure(e)
+                    }
+                }
+            } else {
+                registerLocally(name, email, pass)
             }
-        } else {
-            val localUser = User(uid = UUID.randomUUID().toString(), name = name, email = email)
-            dbHelper.insertUser(localUser, pass)
-            saveSession(localUser)
-            Result.success(localUser)
         }
+
+    private fun registerLocally(name: String, email: String, pass: String): Result<User> {
+        val existing = dbHelper.getUserByEmail(email)
+        if (existing != null) {
+            return Result.failure(Exception("Email sudah terdaftar secara lokal"))
+        }
+        val localUser = User(uid = UUID.randomUUID().toString(), name = name, email = email)
+        dbHelper.insertUser(localUser, pass)
+        saveSession(localUser)
+        return Result.success(localUser)
     }
 
-    suspend fun loginUser(email: String, pass: String): Result<User> {
-        val auth = getFirebaseAuth()
-        val firestore = getFirestore()
+    suspend fun loginUser(email: String, pass: String): Result<User> =
+        withContext(Dispatchers.IO) {
+            val auth = getFirebaseAuth()
+            val firestore = getFirestore()
 
-        return if (auth != null && firestore != null) {
-            try {
-                val authResult = auth.signInWithEmailAndPassword(email, pass).await()
-                val uid = authResult.user?.uid ?: ""
-
-                var name = "Pengelola Lab"
+            if (auth != null && firestore != null) {
                 try {
-                    val doc = firestore.collection("users").document(uid).get().await()
-                    if (doc.exists()) {
-                        name = doc.getString("name") ?: "Pengelola Lab"
+                    val authResult = withTimeout(FIREBASE_TIMEOUT_MS) {
+                        auth.signInWithEmailAndPassword(email, pass).await()
                     }
-                } catch (_: Exception) {}
+                    val uid = authResult.user?.uid ?: ""
 
-                val user = User(uid = uid, name = name, email = email)
-                saveSession(user)
-                Result.success(user)
-            } catch (e: Exception) {
+                    var name = "Pengelola Lab"
+                    try {
+                        val doc = withTimeout(FIREBASE_TIMEOUT_MS) {
+                            firestore.collection("users").document(uid).get().await()
+                        }
+                        if (doc.exists()) {
+                            name = doc.getString("name") ?: "Pengelola Lab"
+                        }
+                    } catch (_: Exception) {
+                    }
+
+                    val user = User(uid = uid, name = name, email = email)
+                    saveSession(user)
+                    Result.success(user)
+                } catch (e: Exception) {
+                    val localPair = dbHelper.getUserByEmail(email)
+                    if (localPair != null && localPair.second == pass) {
+                        saveSession(localPair.first)
+                        Result.success(localPair.first)
+                    } else {
+                        Result.failure(e)
+                    }
+                }
+            } else {
                 val localPair = dbHelper.getUserByEmail(email)
                 if (localPair != null && localPair.second == pass) {
                     saveSession(localPair.first)
                     Result.success(localPair.first)
                 } else {
-                    Result.failure(e)
+                    Result.failure(Exception("Email atau kata sandi tidak cocok"))
                 }
             }
-        } else {
-            val localPair = dbHelper.getUserByEmail(email)
-            if (localPair != null && localPair.second == pass) {
-                saveSession(localPair.first)
-                Result.success(localPair.first)
-            } else {
-                Result.failure(Exception("Email atau kata sandi tidak cocok"))
-            }
         }
-    }
 
     // Barang CRUD Operations
-    suspend fun getAllBarang(): Result<List<Barang>> {
+    suspend fun getAllBarang(): Result<List<Barang>> = withContext(Dispatchers.IO) {
         val firestore = getFirestore()
-        return if (firestore != null) {
+        if (firestore != null) {
             try {
-                val snapshot = firestore.collection("barang").get().await()
+                val snapshot = withTimeout(FIREBASE_TIMEOUT_MS) {
+                    firestore.collection("barang").get().await()
+                }
                 val list = snapshot.toObjects(Barang::class.java)
                 list.forEach { dbHelper.insertOrUpdateBarang(it) }
                 Result.success(list)
@@ -143,7 +194,7 @@ class LabRepository(context: Context) {
         }
     }
 
-    suspend fun saveBarang(barang: Barang): Result<Boolean> {
+    suspend fun saveBarang(barang: Barang): Result<Boolean> = withContext(Dispatchers.IO) {
         val firestore = getFirestore()
         if (barang.id.isEmpty()) {
             barang.id = "BRG-${System.currentTimeMillis().toString().takeLast(6)}"
@@ -157,70 +208,84 @@ class LabRepository(context: Context) {
 
         if (firestore != null) {
             try {
-                firestore.collection("barang").document(barang.id).set(barang).await()
-            } catch (_: Exception) {}
+                withTimeout(FIREBASE_TIMEOUT_MS) {
+                    firestore.collection("barang").document(barang.id).set(barang).await()
+                }
+            } catch (_: Exception) {
+            }
         }
-        return Result.success(true)
+        Result.success(true)
     }
 
-    suspend fun deleteBarang(id: String): Result<Boolean> {
+    suspend fun deleteBarang(id: String): Result<Boolean> = withContext(Dispatchers.IO) {
         val firestore = getFirestore()
         dbHelper.deleteBarang(id)
 
         if (firestore != null) {
             try {
-                firestore.collection("barang").document(id).delete().await()
-            } catch (_: Exception) {}
+                withTimeout(FIREBASE_TIMEOUT_MS) {
+                    firestore.collection("barang").document(id).delete().await()
+                }
+            } catch (_: Exception) {
+            }
         }
-        return Result.success(true)
+        Result.success(true)
     }
 
     // Stock Transactions
-    suspend fun saveTransaction(transaction: StockTransaction): Result<Boolean> {
-        if (transaction.id.isEmpty()) {
-            transaction.id = "TRX-${System.currentTimeMillis().toString().takeLast(6)}"
-        }
-        val userSession = getCurrentUserSession()
-        if (userSession != null) {
-            transaction.userId = userSession.uid
-        }
-
-        dbHelper.insertTransaction(transaction)
-
-        val firestore = getFirestore()
-        if (firestore != null) {
-            try {
-                firestore.collection("transaksi_stok").document(transaction.id).set(transaction).await()
-            } catch (_: Exception) {}
-        }
-
-        // Update barang stock
-        val barang = dbHelper.getBarangById(transaction.barangId)
-        if (barang != null) {
-            if (transaction.type == "MASUK") {
-                barang.stock += transaction.quantity
-            } else if (transaction.type == "KELUAR") {
-                barang.stock = (barang.stock - transaction.quantity).coerceAtLeast(0)
+    suspend fun saveTransaction(transaction: StockTransaction): Result<Boolean> =
+        withContext(Dispatchers.IO) {
+            if (transaction.id.isEmpty()) {
+                transaction.id = "TRX-${System.currentTimeMillis().toString().takeLast(6)}"
             }
-            saveBarang(barang)
+            val userSession = getCurrentUserSession()
+            if (userSession != null) {
+                transaction.userId = userSession.uid
+            }
+
+            dbHelper.insertTransaction(transaction)
+
+            val firestore = getFirestore()
+            if (firestore != null) {
+                try {
+                    withTimeout(FIREBASE_TIMEOUT_MS) {
+                        firestore.collection("transaksi_stok").document(transaction.id)
+                            .set(transaction).await()
+                    }
+                } catch (_: Exception) {
+                }
+            }
+
+            // Update barang stock
+            val barang = dbHelper.getBarangById(transaction.barangId)
+            if (barang != null) {
+                if (transaction.type == "MASUK") {
+                    barang.stock += transaction.quantity
+                } else if (transaction.type == "KELUAR") {
+                    barang.stock = (barang.stock - transaction.quantity).coerceAtLeast(0)
+                }
+                saveBarang(barang)
+            }
+
+            Result.success(true)
         }
 
-        return Result.success(true)
-    }
-
-    suspend fun getAllTransactions(): Result<List<StockTransaction>> {
-        val firestore = getFirestore()
-        return if (firestore != null) {
-            try {
-                val snapshot = firestore.collection("transaksi_stok").get().await()
-                val list = snapshot.toObjects(StockTransaction::class.java)
-                list.forEach { dbHelper.insertTransaction(it) }
-                Result.success(list)
-            } catch (_: Exception) {
+    suspend fun getAllTransactions(): Result<List<StockTransaction>> =
+        withContext(Dispatchers.IO) {
+            val firestore = getFirestore()
+            if (firestore != null) {
+                try {
+                    val snapshot = withTimeout(FIREBASE_TIMEOUT_MS) {
+                        firestore.collection("transaksi_stok").get().await()
+                    }
+                    val list = snapshot.toObjects(StockTransaction::class.java)
+                    list.forEach { dbHelper.insertTransaction(it) }
+                    Result.success(list)
+                } catch (_: Exception) {
+                    Result.success(dbHelper.getAllTransactions())
+                }
+            } else {
                 Result.success(dbHelper.getAllTransactions())
             }
-        } else {
-            Result.success(dbHelper.getAllTransactions())
         }
-    }
 }

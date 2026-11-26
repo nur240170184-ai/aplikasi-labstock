@@ -8,6 +8,7 @@ import androidx.lifecycle.viewModelScope
 import com.example.projectuas.data.model.Barang
 import com.example.projectuas.data.model.StockTransaction
 import com.example.projectuas.data.repository.LabRepository
+import kotlinx.coroutines.async
 import kotlinx.coroutines.launch
 
 data class DashboardMetrics(
@@ -49,8 +50,10 @@ class InventoryViewModel(application: Application) : AndroidViewModel(applicatio
     fun loadData() {
         _loading.value = true
         viewModelScope.launch {
-            val barangRes = repository.getAllBarang()
-            val transRes = repository.getAllTransactions()
+            val barangDeferred = async { repository.getAllBarang() }
+            val transDeferred = async { repository.getAllTransactions() }
+            val barangRes = barangDeferred.await()
+            val transRes = transDeferred.await()
             _loading.value = false
 
             barangRes.onSuccess { items ->

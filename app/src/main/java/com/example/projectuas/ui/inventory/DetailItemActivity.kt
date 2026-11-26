@@ -3,6 +3,7 @@ package com.example.projectuas.ui.inventory
 import android.content.Intent
 import android.os.Bundle
 import android.view.View
+import android.widget.ImageView
 import android.widget.Toast
 import androidx.activity.viewModels
 import androidx.appcompat.app.AlertDialog
@@ -69,12 +70,14 @@ class DetailItemActivity : AppCompatActivity() {
         }
 
         if (b.imageUrl.isNotEmpty()) {
+            binding.ivDetailPhoto.scaleType = ImageView.ScaleType.CENTER_CROP
             Glide.with(this)
                 .load(b.imageUrl)
                 .placeholder(R.drawable.ic_placeholder_item)
                 .error(R.drawable.ic_placeholder_item)
                 .into(binding.ivDetailPhoto)
         } else {
+            binding.ivDetailPhoto.scaleType = ImageView.ScaleType.CENTER_INSIDE
             binding.ivDetailPhoto.setImageResource(R.drawable.ic_placeholder_item)
         }
     }
