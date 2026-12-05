@@ -1,6 +1,6 @@
 # LabStock
 
-Aplikasi Android inventaris dan pengelolaan stok barang laboratorium (Tugas UAS Mobile Programming).
+Aplikasi Android inventaris dan pengelolaan stok barang laboratorium.
 
 ## Fitur Aplikasi
 
