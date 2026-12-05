@@ -17,6 +17,7 @@ import com.example.projectuas.ui.inventory.DetailItemActivity
 import com.example.projectuas.ui.stock.StockInActivity
 import com.example.projectuas.ui.stock.StockOutActivity
 import com.example.projectuas.ui.viewmodel.InventoryViewModel
+import com.example.projectuas.util.ThemeManager
 import com.google.android.material.bottomnavigation.BottomNavigationView
 
 class DashboardFragment : Fragment() {
@@ -51,6 +52,18 @@ class DashboardFragment : Fragment() {
         val user = repo.getCurrentUserSession()
         val name = user?.name ?: "Pengelola Lab"
         binding.tvWelcomeName.text = "Halo, $name"
+
+        updateThemeIcon()
+        binding.btnThemeToggle.setOnClickListener {
+            ThemeManager.toggleLightDark(requireContext())
+        }
+    }
+
+    private fun updateThemeIcon() {
+        val isDark = ThemeManager.isDarkModeActive(requireContext())
+        binding.btnThemeToggle.setImageResource(
+            if (isDark) R.drawable.ic_light_mode else R.drawable.ic_dark_mode
+        )
     }
 
     private fun setupRecyclerView() {

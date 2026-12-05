@@ -115,7 +115,7 @@
                     android:textColor="@color/white"
                     android:textSize="16sp"
                     android:textStyle="bold"
-                    app:backgroundTint="@color/navy_primary"
+                    app:backgroundTint="@color/btn_primary_bg"
                     app:cornerRadius="12dp" />
 
                 <TextView

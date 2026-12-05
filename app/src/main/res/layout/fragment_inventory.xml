@@ -143,7 +143,7 @@
         android:layout_marginBottom="80dp"
         android:contentDescription="@string/btn_add_item"
         android:src="@drawable/ic_add"
-        app:backgroundTint="@color/navy_primary"
+        app:backgroundTint="@color/btn_primary_bg"
         app:tint="@color/white" />
 
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

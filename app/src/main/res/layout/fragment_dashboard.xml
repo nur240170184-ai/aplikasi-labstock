@@ -53,10 +53,22 @@
                             android:textSize="14sp" />
                     </LinearLayout>
 
-                    <ImageView
-                        android:layout_width="44dp"
-                        android:layout_height="44dp"
+                    <ImageButton
+                        android:id="@+id/btnThemeToggle"
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"
                         android:layout_alignParentEnd="true"
+                        android:layout_centerVertical="true"
+                        android:background="?attr/selectableItemBackgroundBorderless"
+                        android:contentDescription="@string/theme_toggle_desc"
+                        android:src="@drawable/ic_dark_mode"
+                        app:tint="@color/accent_light_blue" />
+
+                    <ImageView
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"
+                        android:layout_toStartOf="@id/btnThemeToggle"
+                        android:layout_marginEnd="6dp"
                         android:layout_centerVertical="true"
                         android:contentDescription="@string/app_name"
                         android:src="@drawable/ic_inventory"
@@ -92,7 +104,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="0"
-                                android:textColor="@color/navy_primary"
+                                android:textColor="@color/text_primary"
                                 android:textSize="26sp"
                                 android:textStyle="bold" />
 
@@ -221,9 +233,9 @@
                     android:layout_marginTop="8dp"
                     app:cardCornerRadius="14dp"
                     app:cardElevation="3dp"
-                    app:cardBackgroundColor="#FEF2F2"
+                    app:cardBackgroundColor="@color/alert_danger_bg"
                     app:strokeWidth="1dp"
-                    app:strokeColor="#FCA5A5"
+                    app:strokeColor="@color/alert_danger_stroke"
                     android:visibility="gone">
 
                     <LinearLayout
@@ -236,9 +248,9 @@
                         <ImageView
                             android:layout_width="28dp"
                             android:layout_height="28dp"
-                            android:contentDescription="Peringatan"
+                            android:contentDescription="@string/low_stock_alert_title"
                             android:src="@drawable/ic_warning"
-                            app:tint="#DC2626" />
+                            app:tint="@color/alert_danger_icon" />
 
                         <LinearLayout
                             android:layout_width="0dp"
@@ -250,8 +262,8 @@
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="Peringatan Stok Menipis!"
-                                android:textColor="#991B1B"
+                                android:text="@string/low_stock_alert_title"
+                                android:textColor="@color/alert_danger_title"
                                 android:textSize="13sp"
                                 android:textStyle="bold" />
 
@@ -260,8 +272,8 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="2dp"
-                                android:text="Ada barang dengan stok tersisa ≤ 5 unit."
-                                android:textColor="#B91C1C"
+                                android:text="@string/low_stock_alert_default"
+                                android:textColor="@color/alert_danger_text"
                                 android:textSize="11sp" />
                         </LinearLayout>
 
@@ -270,8 +282,8 @@
                             style="@style/Widget.Material3.Button.TextButton"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Lihat"
-                            android:textColor="#DC2626"
+                            android:text="@string/btn_view"
+                            android:textColor="@color/alert_danger_icon"
                             android:textSize="12sp"
                             android:textStyle="bold" />
                     </LinearLayout>
@@ -289,7 +301,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/quick_actions"
-                    android:textColor="@color/navy_primary"
+                    android:textColor="@color/text_primary"
                     android:textSize="16sp"
                     android:textStyle="bold" />
 
@@ -305,9 +317,13 @@
                         android:layout_height="50dp"
                         android:layout_marginEnd="6dp"
                         android:layout_weight="1"
+                        android:insetTop="0dp"
+                        android:insetBottom="0dp"
+                        android:paddingHorizontal="6dp"
                         android:text="@string/btn_add_item"
+                        android:textColor="@color/white"
                         android:textSize="12sp"
-                        app:backgroundTint="@color/navy_primary"
+                        app:backgroundTint="@color/btn_primary_bg"
                         app:cornerRadius="12dp" />
 
                     <com.google.android.material.button.MaterialButton
@@ -317,6 +333,9 @@
                         android:layout_marginStart="3dp"
                         android:layout_marginEnd="3dp"
                         android:layout_weight="1"
+                        android:insetTop="0dp"
+                        android:insetBottom="0dp"
+                        android:paddingHorizontal="6dp"
                         android:text="@string/btn_stock_in"
                         android:textColor="@color/trans_in_text"
                         android:textSize="12sp"
@@ -329,6 +348,9 @@
                         android:layout_height="50dp"
                         android:layout_marginStart="6dp"
                         android:layout_weight="1"
+                        android:insetTop="0dp"
+                        android:insetBottom="0dp"
+                        android:paddingHorizontal="6dp"
                         android:text="@string/btn_stock_out"
                         android:textColor="@color/trans_out_text"
                         android:textSize="12sp"
@@ -342,10 +364,10 @@
                     android:layout_width="match_parent"
                     android:layout_height="48dp"
                     android:layout_marginTop="8dp"
-                    android:text="✨ Muat Data Contoh Laboratorium"
-                    android:textColor="@color/navy_primary"
+                    android:text="@string/seed_sample_btn"
+                    android:textColor="@color/text_primary"
                     android:textSize="13sp"
-                    app:strokeColor="@color/navy_primary"
+                    app:strokeColor="@color/input_stroke"
                     app:cornerRadius="12dp" />
             </LinearLayout>
 
@@ -360,7 +382,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/recent_items"
-                    android:textColor="@color/navy_primary"
+                    android:textColor="@color/text_primary"
                     android:textSize="16sp"
                     android:textStyle="bold" />
 

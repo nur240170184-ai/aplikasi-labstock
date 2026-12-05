@@ -20,8 +20,8 @@
         android:layout_alignParentBottom="true"
         android:background="@color/card_bg"
         app:elevation="8dp"
-        app:itemIconTint="@color/navy_primary"
-        app:itemTextColor="@color/navy_primary"
+        app:itemIconTint="@color/bottom_nav_selector"
+        app:itemTextColor="@color/bottom_nav_selector"
         app:labelVisibilityMode="labeled"
         app:menu="@menu/bottom_menu" />
 

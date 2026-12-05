@@ -84,4 +84,30 @@
     <string name="err_empty_name">Nama lengkap tidak boleh kosong</string>
     <string name="err_negative_stock">Stok tidak boleh negatif</string>
     <string name="err_insufficient_stock">Stok barang tidak mencukupi!</string>
+
+    <!-- Theme & Settings -->
+    <string name="theme_section_title">Tampilan Aplikasi</string>
+    <string name="theme_mode_label">Mode Gelap</string>
+    <string name="theme_mode_system">Ikuti Pengaturan Sistem</string>
+    <string name="theme_mode_light">Mode Terang</string>
+    <string name="theme_mode_dark">Mode Gelap</string>
+    <string name="theme_dialog_title">Pilih Mode Tampilan</string>
+    <string name="theme_toggle_desc">Ganti Mode Gelap / Terang</string>
+
+    <!-- Extra UI Strings -->
+    <string name="seed_sample_btn">✨ Muat Data Contoh Laboratorium</string>
+    <string name="low_stock_alert_title">Peringatan Stok Menipis!</string>
+    <string name="low_stock_alert_default">Ada barang dengan stok tersisa ≤ 5 unit.</string>
+    <string name="btn_view">Lihat</string>
+    <string name="system_info_title">Informasi Sistem</string>
+    <string name="app_name_label">Nama Aplikasi</string>
+    <string name="app_version_label">Versi Aplikasi</string>
+    <string name="app_version_value">v1.0.0 (UAS Build)</string>
+    <string name="data_storage_label">Penyimpanan Data</string>
+    <string name="data_storage_value">Cloud Firestore &amp; SQLite</string>
+    <string name="btn_camera">Kamera</string>
+    <string name="btn_gallery">Galeri</string>
+    <string name="select_lab_item">Pilih Barang Laboratorium</string>
+    <string name="btn_submit_stock_in">PROSES BARANG MASUK</string>
+    <string name="btn_submit_stock_out">PROSES BARANG KELUAR</string>
 </resources>
