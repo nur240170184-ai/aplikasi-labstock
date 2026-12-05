@@ -169,6 +169,8 @@ class LabRepository(context: Context) {
                 if (localPair != null && localPair.second == pass) {
                     saveSession(localPair.first)
                     Result.success(localPair.first)
+                } else if (!dbHelper.hasAnyUser()) {
+                    Result.failure(Exception("Belum ada akun terdaftar di perangkat ini. Silakan daftar akun terlebih dahulu."))
                 } else {
                     Result.failure(Exception("Email atau kata sandi tidak cocok"))
                 }

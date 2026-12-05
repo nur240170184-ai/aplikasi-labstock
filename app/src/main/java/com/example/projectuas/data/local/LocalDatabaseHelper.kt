@@ -75,7 +75,7 @@ class LocalDatabaseHelper(context: Context) : SQLiteOpenHelper(context, DATABASE
         val values = ContentValues().apply {
             put("uid", user.uid)
             put("name", user.name)
-            put("email", user.email)
+            put("email", user.email.trim().lowercase())
             put("password", passwordHash)
         }
         val res = db.insertWithOnConflict(TABLE_USERS, null, values, SQLiteDatabase.CONFLICT_REPLACE)
@@ -84,7 +84,8 @@ class LocalDatabaseHelper(context: Context) : SQLiteOpenHelper(context, DATABASE
 
     fun getUserByEmail(email: String): Pair<User, String>? {
         val db = readableDatabase
-        val cursor = db.query(TABLE_USERS, null, "email = ?", arrayOf(email), null, null, null)
+        val normalizedEmail = email.trim().lowercase()
+        val cursor = db.query(TABLE_USERS, null, "LOWER(email) = ?", arrayOf(normalizedEmail), null, null, null)
         return cursor.use {
             if (it.moveToFirst()) {
                 val uid = it.getString(it.getColumnIndexOrThrow("uid"))
@@ -94,6 +95,12 @@ class LocalDatabaseHelper(context: Context) : SQLiteOpenHelper(context, DATABASE
                 Pair(User(uid, name, em), pass)
             } else null
         }
+    }
+
+    fun hasAnyUser(): Boolean {
+        val db = readableDatabase
+        val cursor = db.rawQuery("SELECT 1 FROM $TABLE_USERS LIMIT 1", null)
+        return cursor.use { it.moveToFirst() }
     }
 
     // Barang CRUD

@@ -1,6 +1,7 @@
 package com.example.projectuas.ui.viewmodel
 
 import android.app.Application
+import android.util.Patterns
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
@@ -31,13 +32,19 @@ class AuthViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     fun login(email: String, pass: String) {
-        if (email.isBlank() || pass.isBlank()) {
+        val trimmedEmail = email.trim()
+        val trimmedPass = pass.trim()
+        if (trimmedEmail.isBlank() || trimmedPass.isBlank()) {
             _errorMessage.value = "Email dan Kata Sandi wajib diisi"
+            return
+        }
+        if (!Patterns.EMAIL_ADDRESS.matcher(trimmedEmail).matches()) {
+            _errorMessage.value = "Format email tidak valid"
             return
         }
         _loading.value = true
         viewModelScope.launch {
-            val result = repository.loginUser(email.trim(), pass.trim())
+            val result = repository.loginUser(trimmedEmail, trimmedPass)
             _loading.value = false
             result.onSuccess { user ->
                 _userState.value = user
@@ -49,17 +56,24 @@ class AuthViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     fun register(name: String, email: String, pass: String) {
-        if (name.isBlank() || email.isBlank() || pass.isBlank()) {
+        val trimmedName = name.trim()
+        val trimmedEmail = email.trim()
+        val trimmedPass = pass.trim()
+        if (trimmedName.isBlank() || trimmedEmail.isBlank() || trimmedPass.isBlank()) {
             _errorMessage.value = "Seluruh kolom wajib diisi"
             return
         }
-        if (pass.length < 6) {
+        if (!Patterns.EMAIL_ADDRESS.matcher(trimmedEmail).matches()) {
+            _errorMessage.value = "Format email tidak valid"
+            return
+        }
+        if (trimmedPass.length < 6) {
             _errorMessage.value = "Kata sandi minimal 6 karakter"
             return
         }
         _loading.value = true
         viewModelScope.launch {
-            val result = repository.registerUser(name.trim(), email.trim(), pass.trim())
+            val result = repository.registerUser(trimmedName, trimmedEmail, trimmedPass)
             _loading.value = false
             result.onSuccess { user ->
                 _userState.value = user
