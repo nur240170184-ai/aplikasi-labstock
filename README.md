@@ -23,5 +23,3 @@ Aplikasi Android inventaris dan pengelolaan stok barang laboratorium.
 1. Clone repo ini atau buka langsung di Android Studio.
 2. Tunggu proses Gradle sync sampai selesai.
 3. Jalankan di emulator/HP Android, atau download langsung file `app-release.apk` di menu **Releases**.
-
-Untuk menghubungkan ke Firebase project sendiri, ganti file `app/google-services.json` dengan file konfigurasi dari Firebase Console.
