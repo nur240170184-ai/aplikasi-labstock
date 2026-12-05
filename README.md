@@ -1,38 +1,27 @@
 # LabStock
 
-Aplikasi Android untuk pencatatan inventaris, kondisi barang, lokasi penyimpanan, serta transaksi stok masuk dan keluar di laboratorium. Dibuat menggunakan Kotlin untuk tugas UAS mata kuliah Mobile Programming.
+Aplikasi Android inventaris dan pengelolaan stok barang laboratorium (Tugas UAS Mobile Programming).
 
-## Fitur
+## Fitur Aplikasi
 
-- **Autentikasi & Sesi Pengguna**: Registrasi dan login menggunakan email dan kata sandi, sesi tetap tersimpan selama belum logout.
-- **Dashboard**: Menampilkan ringkasan total barang, jumlah kategori, barang kondisi baik, peringatan stok menipis (<= 5 unit), tombol aksi cepat, dan daftar barang terbaru.
-- **Manajemen Inventaris (CRUD)**: Tambah, lihat, edit, dan hapus data barang (ID barang, nama, kategori, stok, kondisi, lokasi penyimpanan, tanggal masuk, catatan, dan foto dari kamera atau galeri).
-- **Pencarian & Filter**: Cari barang berdasarkan nama atau ID barang, serta filter berdasarkan kategori dan kondisi.
-- **Manajemen & Riwayat Stok**: Pencatatan barang masuk dan barang keluar dengan validasi agar stok tidak negatif, dilengkapi riwayat transaksi.
-- **Mode Gelap & Terang**: Mendukung tampilan terang, gelap, atau mengikuti pengaturan sistem melalui tombol di dashboard maupun halaman profil.
+- Login dan registrasi akun (sesi tersimpan otomatis)
+- Dashboard ringkasan stok dan peringatan barang menipis
+- Tambah, edit, lihat detail, dan hapus data barang (termasuk foto dari kamera atau galeri)
+- Pencarian barang berdasarkan nama/ID serta filter kategori dan kondisi
+- Pencatatan barang masuk, barang keluar, dan riwayat perubahan stok
+- Pengaturan mode terang dan mode gelap
 
-## Teknologi yang Digunakan
+## Tech Stack
 
-- Kotlin & XML (Material Design 3)
-- Arsitektur MVVM (`ViewModel`, `LiveData`, `Repository`)
-- Firebase Authentication & Cloud Firestore (dengan penyimpanan lokal SQLite sebagai fallback offline)
-- RecyclerView (`ListAdapter` + `DiffUtil`)
-- Glide untuk menampilkan foto barang
-- Kotlin Coroutines
+- Kotlin & XML (Material 3)
+- MVVM (ViewModel, LiveData, Repository)
+- Firebase Auth & Cloud Firestore (dengan SQLite lokal)
+- RecyclerView & Glide
 
-## Spesifikasi Minimum
+## Cara Menjalankan
 
-- Android 7.0 (API 24) ke atas
-- Target SDK 37
+1. Clone repo ini atau buka langsung di Android Studio.
+2. Tunggu proses Gradle sync sampai selesai.
+3. Jalankan di emulator/HP Android, atau download langsung file `app-release.apk` di menu **Releases**.
 
-## Cara Menjalankan Proyek
-
-1. Clone repository ini:
-   ```bash
-   git clone https://github.com/nur240170184-ai/aplikasi-labstock.git
-   ```
-2. Buka folder proyek di **Android Studio**.
-3. Tunggu proses **Gradle Sync** selesai.
-4. Jalankan aplikasi di emulator atau perangkat Android, atau unduh file `.apk` langsung dari halaman **Releases** di repository ini.
-
-*(Catatan: Untuk menghubungkan ke project Firebase sendiri, ganti file `app/google-services.json` dengan konfigurasi dari Firebase Console.)*
+Untuk menghubungkan ke Firebase project sendiri, ganti file `app/google-services.json` dengan file konfigurasi dari Firebase Console.

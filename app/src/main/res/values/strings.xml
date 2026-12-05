@@ -95,16 +95,16 @@
     <string name="theme_toggle_desc">Ganti Mode Gelap / Terang</string>
 
     <!-- Extra UI Strings -->
-    <string name="seed_sample_btn">✨ Muat Data Contoh Laboratorium</string>
+    <string name="seed_sample_btn">Muat Data Contoh Lab</string>
     <string name="low_stock_alert_title">Peringatan Stok Menipis!</string>
     <string name="low_stock_alert_default">Ada barang dengan stok tersisa ≤ 5 unit.</string>
     <string name="btn_view">Lihat</string>
-    <string name="system_info_title">Informasi Sistem</string>
+    <string name="system_info_title">Informasi Aplikasi</string>
     <string name="app_name_label">Nama Aplikasi</string>
-    <string name="app_version_label">Versi Aplikasi</string>
-    <string name="app_version_value">v1.0.0 (UAS Build)</string>
-    <string name="data_storage_label">Penyimpanan Data</string>
-    <string name="data_storage_value">Cloud Firestore &amp; SQLite</string>
+    <string name="app_version_label">Versi</string>
+    <string name="app_version_value">v1.0.0</string>
+    <string name="data_storage_label">Penyimpanan</string>
+    <string name="data_storage_value">Firebase &amp; SQLite</string>
     <string name="btn_camera">Kamera</string>
     <string name="btn_gallery">Galeri</string>
     <string name="select_lab_item">Pilih Barang Laboratorium</string>
